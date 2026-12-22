@@ -39,7 +39,7 @@ public/              # images, resume.pdf, og image
 - Text: `zinc-100` primary, `zinc-400` muted
 - Accent: `emerald-400` (links, highlights, buttons) — use sparingly
 - Font: Geist Sans for text, Geist Mono for tags/code
-- Max content width: `max-w-5xl`, generous vertical spacing between sections
+- Max content width: `max-w-4xl`, generous vertical spacing between sections
 
 ## Workflow
 - Work on ONE feature per task. Don't refactor unrelated files.

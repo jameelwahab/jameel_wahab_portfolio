@@ -1,0 +1,335 @@
+import type { ImageAsset, Platform, Project } from "@/lib/types";
+
+// Order here is the display order.
+// TODO (all projects): add `year`, a `cover` image (public/images/projects/<slug>/),
+// and an optional `gallery` of screenshots.
+// TODO (all projects): confirm platforms — set ["ios", "android"] etc. if you
+// want specific stores shown instead of "cross-platform".
+
+const ROLE = "React Native Developer · Team project";
+
+type Size = { width: number; height: number };
+const IPHONE_PRO: Size = { width: 1206, height: 2622 };
+const IPHONE_PRO_MAX: Size = { width: 1284, height: 2778 };
+const APP_STORE: Size = { width: 460, height: 997 };
+
+/** A raw app screenshot, shown inside a phone frame. */
+function phoneShot(src: string, alt: string, size: Size = IPHONE_PRO): ImageAsset {
+  return { src, alt, ...size };
+}
+
+/** An App Store marketing image that already includes a device mockup; shown as-is. */
+function storeShot(src: string, alt: string, size: Size = APP_STORE): ImageAsset {
+  return { src, alt, ...size, framed: true };
+}
+
+const ASSETS = "/images/projectsAssests";
+const TECHLEAP_DIR = `${ASSETS}/TechleapAssest`;
+const VIBEBRUX_DIR = `${ASSETS}/VibeBrusAssets`;
+const CABI_MANAGER_DIR = `${ASSETS}/CabiManagerAssest`;
+const CABI_DRIVER_DIR = `${ASSETS}/CabiDriverAssest`;
+const POSITIVITY_DIR = `${ASSETS}/PostivityChallengeAssets`;
+const POSITIVITY_SIZE: Size = { width: 706, height: 1536 };
+const ROYAL_AGRI_DIR = `${ASSETS}/RoyalAgriAssets`;
+const ANDROID_FHD: Size = { width: 1080, height: 2400 };
+
+export const projects: Project[] = [
+  {
+    slug: "techleap",
+    title: "TechLeap",
+    tagline: "Real estate mobile app for Dubai clients",
+    summary:
+      "A React Native real estate app built for clients in Dubai. I added new features, maintained the app, and managed App Store and Play Store builds.",
+    role: ROLE,
+    platforms: ["cross-platform"],
+    stack: ["React Native", "React Native CLI", "TypeScript", "JavaScript", "Firebase"],
+    featured: true,
+    cover: phoneShot(
+      `${TECHLEAP_DIR}/techleap2.png`,
+      "TechLeap dashboard showing approval and task counts, a pending tasks chart and approval status breakdown",
+    ),
+    gallery: [
+      phoneShot(`${TECHLEAP_DIR}/techleap1.png`, "TechLeap splash screen with the logo and the tagline “leap into the future”"),
+      phoneShot(`${TECHLEAP_DIR}/techleap2.png`, "TechLeap dashboard with approvals, tasks, pending task chart and approval status"),
+      phoneShot(`${TECHLEAP_DIR}/techleap5.png`, "TechLeap side menu with Real Estate CRM, Doc Gen, Procurement, Cost Management and construction modules"),
+      phoneShot(`${TECHLEAP_DIR}/techleap6.png`, "TechLeap task management list with task status, priority and due dates"),
+      phoneShot(`${TECHLEAP_DIR}/techleap7.png`, "TechLeap task filters for date range, priority, status, type and assignee"),
+      phoneShot(`${TECHLEAP_DIR}/techleap3.png`, "TechLeap settings screen with profile, account setup, switch role and support options"),
+      phoneShot(`${TECHLEAP_DIR}/techleap4.png`, "TechLeap account setup screen with user management, approval setup and billing"),
+    ],
+    links: [], // Not publicly available.
+    sections: [
+      {
+        heading: "Overview",
+        body: [
+          "Real estate project for Dubai clients.",
+          // TODO: add 1–2 sentences on what users can do in the app and its key features.
+        ],
+      },
+      {
+        heading: "My role",
+        body: [],
+        bullets: [
+          "Added new features",
+          "Maintained the app and fixed bugs",
+          "Managed builds for the App Store and Google Play Store",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "vibebrux",
+    title: "VibeBrux",
+    tagline: "Companion app for a BLE biofeedback wearable that helps stop teeth grinding",
+    summary:
+      "VibeBrux pairs over Bluetooth (BLE) with a biofeedback oral wearable to help users manage bruxism — monitoring jaw clenching and teeth grinding, tracking sessions over time, and sharing detailed data with their doctor.",
+    role: ROLE,
+    platforms: ["cross-platform"],
+    stack: ["React Native", "React Native CLI", "TypeScript", "JavaScript", "BLE", "Firebase"],
+    featured: true,
+    cover: phoneShot(
+      `${VIBEBRUX_DIR}/screen-1.png`,
+      "VibeBrux home screen prompting the user to connect their device",
+      IPHONE_PRO_MAX,
+    ),
+    gallery: [
+      phoneShot(`${VIBEBRUX_DIR}/screen-1.png`, "VibeBrux home screen with Connect Device, Buy Device and Record Overnight Audio actions", IPHONE_PRO_MAX),
+      phoneShot(`${VIBEBRUX_DIR}/screen-2.png`, "VibeBrux scanning for nearby Bluetooth devices", IPHONE_PRO_MAX),
+      phoneShot(`${VIBEBRUX_DIR}/screen-3.png`, "VibeBrux profile with account, notification, microphone, units and subscription settings", IPHONE_PRO_MAX),
+      storeShot(`${VIBEBRUX_DIR}/store-1.webp`, "VibeBrux App Store image: the BioFeedback Oral Wearable app showing pressure zones and session details", { width: 460, height: 996 }),
+      storeShot(`${VIBEBRUX_DIR}/store-2.webp`, "VibeBrux App Store image: manage an innovative device to help you stop bruxism", { width: 460, height: 996 }),
+      storeShot(`${VIBEBRUX_DIR}/store-3.webp`, "VibeBrux App Store image: monitor and manage jaw clenching and teeth grinding with a weekly chart", { width: 460, height: 996 }),
+      storeShot(`${VIBEBRUX_DIR}/store-4.webp`, "VibeBrux App Store image: session history to track changes over time", { width: 460, height: 996 }),
+      storeShot(`${VIBEBRUX_DIR}/store-5.webp`, "VibeBrux App Store image: detailed session data to share with your doctor", { width: 460, height: 996 }),
+    ],
+    links: [
+      {
+        label: "VibeBrux on the App Store",
+        href: "https://apps.apple.com/us/app/vibebrux/id6739015919",
+        kind: "app-store",
+      },
+    ],
+    sections: [
+      {
+        heading: "Overview",
+        body: [
+          "VibeBrux is the companion app for a biofeedback oral wearable designed to help people with bruxism. It connects to the device over Bluetooth (BLE), monitors jaw clenching and teeth grinding during each session, and turns the readings into a history users can track over time and share with their doctor.",
+        ],
+      },
+      {
+        heading: "Features",
+        body: [],
+        bullets: [
+          "Connect your device via Bluetooth",
+          "Start a session with one tap",
+          "End the session whenever you're ready",
+          "Read and analyze session data instantly from the device",
+        ],
+      },
+      {
+        heading: "My role",
+        body: [],
+        bullets: [
+          "Added new features",
+          "Maintained the app and fixed bugs",
+          "Managed builds for the App Store and Google Play",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cabi",
+    title: "Cabi Manager & Driver Apps",
+    tagline: "Dual-app system with real-time driver tracking",
+    summary:
+      "A dual-platform system with separate manager and driver apps, featuring real-time communication and live driver tracking over Socket.IO.",
+    role: ROLE,
+    platforms: ["cross-platform"],
+    stack: [
+      "React Native",
+      "React Native CLI",
+      "TypeScript",
+      "JavaScript",
+      "Redux",
+      "Socket.IO",
+      "Firebase",
+    ],
+    featured: true,
+    cover: phoneShot(
+      `${CABI_MANAGER_DIR}/screen-2.png`,
+      "Cabi Manager login screen with the Cabi logo",
+      IPHONE_PRO_MAX,
+    ),
+    gallery: [
+      // Cabi Manager
+      phoneShot(`${CABI_MANAGER_DIR}/screen-1.png`, "Cabi Manager splash screen with the taxi logo", IPHONE_PRO_MAX),
+      phoneShot(`${CABI_MANAGER_DIR}/screen-2.png`, "Cabi Manager login screen", IPHONE_PRO_MAX),
+      storeShot(`${CABI_MANAGER_DIR}/store-1.webp`, "Cabi Manager dashboard with live and completed job counts and pending jobs"),
+      storeShot(`${CABI_MANAGER_DIR}/store-3.webp`, "Cabi Manager jobs list filtered by status, with fares, passengers and assigned drivers"),
+      storeShot(`${CABI_MANAGER_DIR}/store-4.webp`, "Cabi Manager dashboard showing live jobs"),
+      storeShot(`${CABI_MANAGER_DIR}/store-5.webp`, "Cabi Manager drivers list with an Add Driver button"),
+      storeShot(`${CABI_MANAGER_DIR}/store-2.webp`, "Cabi Manager driver profile with personal, credentials, licence and car details"),
+      // Cabi Driver
+      phoneShot(`${CABI_DRIVER_DIR}/screen-2.png`, "Cabi Driver login screen", IPHONE_PRO_MAX),
+      storeShot(`${CABI_DRIVER_DIR}/store-4.webp`, "Cabi Driver dashboard with earnings and upcoming jobs"),
+      storeShot(`${CABI_DRIVER_DIR}/store-1.webp`, "Cabi Driver jobs list with live and assigned jobs"),
+      storeShot(`${CABI_DRIVER_DIR}/store-3.webp`, "Cabi Driver job overview with pickup and drop-off route and a Start the job button"),
+      storeShot(`${CABI_DRIVER_DIR}/store-2.webp`, "Cabi Driver live map navigation heading toward the pickup"),
+      storeShot(`${CABI_DRIVER_DIR}/store-5.webp`, "Cabi Driver account screen with profile, earnings and settings"),
+    ],
+    links: [
+      {
+        label: "Cabi Manager on the App Store",
+        href: "https://apps.apple.com/pk/app/cabi-manager/id6748346684",
+        kind: "app-store",
+      },
+      {
+        label: "Cabi Driver on the App Store",
+        href: "https://apps.apple.com/pk/app/cabi-driver-app/id6748346577",
+        kind: "app-store",
+      },
+    ],
+    sections: [
+      {
+        heading: "Overview",
+        body: [
+          "Maintained and enhanced a dual-platform application system featuring separate manager and driver interfaces.",
+        ],
+      },
+      {
+        heading: "My role",
+        body: [],
+        bullets: [
+          "Implemented real-time communication and live driver tracking using Socket.IO",
+          "Integrated multiple APIs with Redux state management",
+          "Configured Firebase Cloud Messaging for push notifications",
+          "Optimized app performance in an agile team for a scalable, seamless user experience",
+          "Added new features, maintained the apps and fixed bugs",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "positivity-challenge",
+    title: "Positivity Challenge App",
+    tagline: "Legacy app upgraded from React Native 0.66 to 0.82.1",
+    summary:
+      "Upgraded a legacy React Native application from version 0.66 to 0.82.1, modernizing dependencies and replacing deprecated libraries.",
+    role: ROLE,
+    platforms: ["cross-platform"],
+    stack: ["React Native"], // TODO: add other libraries/tools used (TypeScript? Firebase?)
+    featured: true,
+    cover: phoneShot(
+      `${POSITIVITY_DIR}/screen-5.jpeg`,
+      "Positivity Challenge feed featuring a 30 Day Self Love Challenge post",
+      POSITIVITY_SIZE,
+    ),
+    gallery: [
+      phoneShot(`${POSITIVITY_DIR}/screen-2.jpeg`, "Positivity Challenge splash screen with the app logo", POSITIVITY_SIZE),
+      phoneShot(`${POSITIVITY_DIR}/screen-6.jpeg`, "Positivity Challenge home screen with trending challenges and a What's New feed", POSITIVITY_SIZE),
+      phoneShot(`${POSITIVITY_DIR}/screen-4.jpeg`, "Positivity Challenge categories such as Reading, Cooking, Mental Health, Health and Work", POSITIVITY_SIZE),
+      phoneShot(`${POSITIVITY_DIR}/screen-5.jpeg`, "Positivity Challenge feed with challenge posts, likes, comments and sharing", POSITIVITY_SIZE),
+      phoneShot(`${POSITIVITY_DIR}/screen-3.jpeg`, "Positivity Challenge profile with accepted, completed and favourite counts and a completion rate chart", POSITIVITY_SIZE),
+      phoneShot(`${POSITIVITY_DIR}/screen-1.jpeg`, "Positivity Challenge settings with account, support and about options", POSITIVITY_SIZE),
+    ],
+    links: [], // Not publicly available.
+    sections: [
+      {
+        heading: "Overview",
+        body: [
+          // TODO: add 1 sentence on what the app itself does for users.
+          "Successfully upgraded a legacy React Native application from version 0.66 to 0.82.1. Modernized dependencies, replaced deprecated libraries, and resolved compatibility issues.",
+          // TODO: your original text ended with "Ensured cross-platform…" — finish this sentence.
+        ],
+      },
+      {
+        heading: "My role",
+        body: [],
+        bullets: [
+          "Led the React Native version upgrade and legacy code modernization",
+          "Added new features",
+          "Maintained the app and fixed bugs",
+          "Managed builds for the App Store and Google Play",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "royal-agri",
+    title: "Royal Agri",
+    tagline: "Multilingual Urdu/English app with real-time chat",
+    summary:
+      "A multilingual React Native app supporting Urdu and English, with real-time chat, weather and Google Maps integrations, and push notifications.",
+    role: ROLE,
+    platforms: ["cross-platform"],
+    stack: ["React Native", "Redux", "Socket.IO", "Firebase", "i18next", "Google Maps"],
+    featured: true,
+    cover: phoneShot(
+      `${ROYAL_AGRI_DIR}/screen-6.jpg`,
+      "Royal Agri home screen with local weather, featured products and services",
+      ANDROID_FHD,
+    ),
+    gallery: [
+      phoneShot(`${ROYAL_AGRI_DIR}/screen-1.jpg`, "Royal Agri onboarding screen in Urdu introducing buying and selling farm supplies", ANDROID_FHD),
+      phoneShot(`${ROYAL_AGRI_DIR}/screen-2.jpg`, "Royal Agri onboarding screen in Urdu offering direct advice from agriculture experts", ANDROID_FHD),
+      phoneShot(`${ROYAL_AGRI_DIR}/screen-5.jpg`, "Royal Agri mobile number login with mobile network selection, in Urdu", ANDROID_FHD),
+      phoneShot(`${ROYAL_AGRI_DIR}/screen-6.jpg`, "Royal Agri home screen with weather, Add Farm, featured products and services", ANDROID_FHD),
+      phoneShot(`${ROYAL_AGRI_DIR}/screen-7.jpg`, "Royal Agri side menu with orders, complaints, market rates, knowledge bank, subsidies, irrigation and solar", ANDROID_FHD),
+      phoneShot(`${ROYAL_AGRI_DIR}/screen-10.jpg`, "Royal Agri agricultural shopping categories: irrigation, solar, pumps, spray, fertilizers, tools and seeds", ANDROID_FHD),
+      phoneShot(`${ROYAL_AGRI_DIR}/screen-9.jpg`, "Royal Agri solar energy calculator with the advantages of solar power", ANDROID_FHD),
+      phoneShot(`${ROYAL_AGRI_DIR}/screen-8.jpg`, "Royal Agri profile with farms, favourite products and an Urdu/English language switch", ANDROID_FHD),
+    ],
+    links: [], // Not publicly available.
+    sections: [
+      {
+        heading: "Overview",
+        body: [
+          // TODO: add 1 sentence on what the app is for.
+          "Multilingual React Native application supporting Urdu and English using the i18next internationalization framework.",
+        ],
+      },
+      {
+        heading: "My role",
+        body: [],
+        bullets: [
+          "Implemented real-time chat using Socket.IO",
+          "Integrated third-party APIs including Weather and Google Maps",
+          "Used Redux for state management",
+          "Configured Firebase Cloud Messaging for push notifications and user engagement",
+          "Added new features, maintained the app and fixed bugs",
+        ],
+      },
+    ],
+  },
+];
+
+// ---- UI copy for the Projects section and detail pages ----
+
+/** Filter buttons above the project list. */
+export const projectFilters = [
+  { id: "all", label: "All" },
+  { id: "mobile", label: "Mobile" },
+  { id: "web", label: "Web" },
+] as const;
+
+export const platformLabels: Record<Platform, string> = {
+  web: "Web",
+  ios: "iOS",
+  android: "Android",
+  "cross-platform": "iOS & Android",
+};
+
+export const projectLabels = {
+  featured: "Featured",
+  viewDetails: "View details",
+  backToProjects: "All projects",
+  role: "Role",
+  year: "Year",
+  platforms: "Platforms",
+  highlights: "Highlights",
+  stack: "Tech stack",
+  gallery: "Screenshots",
+  previous: "Previous project",
+  next: "Next project",
+  filterLabel: "Filter projects by category",
+};
