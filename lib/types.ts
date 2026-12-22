@@ -61,7 +61,7 @@ export interface Project {
 
 // ---- Skill ----
 
-export type SkillCategory = "frontend" | "mobile" | "backend" | "tools";
+export type SkillCategory = "frontend" | "mobile" | "backend" | "tools" | "additional";
 
 export interface Skill {
   name: string;

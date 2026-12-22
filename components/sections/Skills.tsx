@@ -25,7 +25,7 @@ export default function Skills() {
           <SectionHeading id={section.headingId} eyebrow={section.eyebrow} title={section.title} />
         </FadeIn>
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {groups.map((group, i) => (
             <FadeIn key={group.id} as="li" delay={i * 0.08}>
               <Card className="h-full">

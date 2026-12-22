@@ -10,7 +10,8 @@ export type IconName =
   | "arrow-right"
   | "code"
   | "server"
-  | "terminal";
+  | "terminal"
+  | "layers";
 
 interface IconProps {
   name: IconName;
@@ -55,6 +56,12 @@ const outline: Partial<Record<IconName, ReactNode>> = {
       <rect x="3" y="4" width="18" height="7" rx="2" />
       <rect x="3" y="13" width="18" height="7" rx="2" />
       <path d="M7 7.5h.01M7 16.5h.01" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+      <path d="m3 13 9 5 9-5" />
     </>
   ),
   terminal: (

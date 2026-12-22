@@ -68,9 +68,13 @@ export const projects: Project[] = [
       },
       {
         heading: "My role",
-        body: [],
+        body: ["React Native Developer on TechLeap, an enterprise construction management app."],
         bullets: [
-          "Added new features",
+          "Built the approval workflow and delegation system",
+          "Built the Cost Management module: payment applications, cost sheet, project letters and bank guarantees",
+          "Built the Construction Collaboration module: design review, submittals and inspections",
+          "Built responsive phone and tablet screens and reusable components",
+          "Optimized API calls",
           "Maintained the app and fixed bugs",
           "Managed builds for the App Store and Google Play Store",
         ],
