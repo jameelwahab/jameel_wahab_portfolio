@@ -15,6 +15,8 @@ interface ProjectFilterProps {
   filters: ReadonlyArray<{ id: string; label: string }>;
   items: FilterItem[];
   label: string;
+  /** Screen-reader announcement after filtering; "{count}" is replaced. */
+  resultsLabel: string;
 }
 
 /**
@@ -22,7 +24,7 @@ interface ProjectFilterProps {
  * and passed in as nodes, so only this toggle logic ships to the client.
  * The first filter id is treated as "show everything".
  */
-export default function ProjectFilter({ filters, items, label }: ProjectFilterProps) {
+export default function ProjectFilter({ filters, items, label, resultsLabel }: ProjectFilterProps) {
   const allId = filters[0]?.id;
   const [active, setActive] = useState(allId);
 
@@ -53,11 +55,15 @@ export default function ProjectFilter({ filters, items, label }: ProjectFilterPr
                   : "border-border text-muted enabled:hover:border-muted enabled:hover:text-foreground",
               )}
             >
-              {filter.label} <span className="opacity-60">{count}</span>
+              {filter.label} <span>{count}</span>
             </button>
           );
         })}
       </div>
+
+      <p aria-live="polite" className="sr-only">
+        {resultsLabel.replace("{count}", String(visible.length))}
+      </p>
 
       {featured.length > 0 && (
         <ul className="space-y-6">

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/data/site";
+import { defaultTitle, getSiteUrl, socialMetadata } from "@/lib/seo";
 import SkipLink from "@/components/SkipLink";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -17,12 +18,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${site.name} — ${site.title}`,
+    default: defaultTitle,
     template: `%s · ${site.name}`,
   },
-  description: site.bio[0],
+  description: site.seo.description,
+  keywords: site.seo.keywords,
+  authors: [{ name: site.name, url: getSiteUrl() }],
+  creator: site.name,
+  robots: { index: true, follow: true },
+  // Open Graph + Twitter defaults; the image comes from app/opengraph-image.tsx.
+  ...socialMetadata({ title: defaultTitle, description: site.seo.description, path: "/" }),
 };
 
 export const viewport: Viewport = {

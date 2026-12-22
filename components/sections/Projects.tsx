@@ -29,7 +29,12 @@ export default function Projects() {
     <section id={section.id} aria-labelledby={section.headingId} className="py-20 sm:py-28">
       <Container>
         <SectionHeading id={section.headingId} eyebrow={section.eyebrow} title={section.title} />
-        <ProjectFilter filters={projectFilters} items={items} label={projectLabels.filterLabel} />
+        <ProjectFilter
+          filters={projectFilters}
+          items={items}
+          label={projectLabels.filterLabel}
+          resultsLabel={projectLabels.filterResults}
+        />
       </Container>
     </section>
   );

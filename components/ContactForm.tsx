@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import type { ContactCopy } from "@/lib/types";
 import {
   HONEYPOT_FIELD,
@@ -18,7 +18,7 @@ interface ContactFormProps {
 }
 
 const inputBase =
-  "mt-2 block w-full rounded-md border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus-visible:outline-none";
+  "mt-2 block w-full rounded-md border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted transition-colors focus:border-accent";
 
 export default function ContactForm({ copy, email }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(sendContact, initialContactState);
@@ -30,6 +30,21 @@ export default function ContactForm({ copy, email }: ContactFormProps) {
 
   const showSuccess = state.status === "success" && state !== dismissed;
 
+  const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLHeadingElement>(null);
+
+  // Keyboard and screen-reader users lose focus when the submit button is
+  // disabled mid-request, so move it somewhere meaningful once a result arrives.
+  useEffect(() => {
+    if (state.status === "success") {
+      if (state !== dismissed) successRef.current?.focus();
+      // After "Send another": back to the first field of the fresh form.
+      else formRef.current?.querySelector<HTMLElement>("input, textarea")?.focus();
+    } else if (state.status === "error") {
+      formRef.current?.querySelector<HTMLElement>("[data-form-error], [aria-invalid='true']")?.focus();
+    }
+  }, [state, dismissed]);
+
   if (showSuccess) {
     return (
       <div role="status" className="flex h-full flex-col items-start justify-center py-6">
@@ -38,7 +53,9 @@ export default function ContactForm({ copy, email }: ContactFormProps) {
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <h3 className="mt-4 text-lg font-semibold text-foreground">{copy.success.title}</h3>
+        <h3 ref={successRef} tabIndex={-1} className="mt-4 text-lg font-semibold text-foreground focus:outline-none">
+          {copy.success.title}
+        </h3>
         <p className="mt-1 text-muted">{copy.success.body}</p>
         <button
           type="button"
@@ -63,9 +80,9 @@ export default function ContactForm({ copy, email }: ContactFormProps) {
   ];
 
   return (
-    <form key={formKey} action={formAction} noValidate className="space-y-5">
+    <form ref={formRef} key={formKey} action={formAction} noValidate className="space-y-5">
       {state.formError && (
-        <p role="alert" className="rounded-md border border-danger/30 bg-danger/10 px-3 py-2.5 text-sm text-danger">
+        <p role="alert" data-form-error tabIndex={-1} className="rounded-md border border-danger/30 bg-danger/10 px-3 py-2.5 text-sm text-danger">
           {copy.error}{" "}
           <a href={`mailto:${email}`} className="underline underline-offset-2">
             {email}
@@ -92,7 +109,7 @@ export default function ContactForm({ copy, email }: ContactFormProps) {
                 placeholder={copy.placeholders[field.name]}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? `${id}-error` : undefined}
-                className={cn(inputBase, error ? "border-danger/60" : "border-border")}
+                className={cn(inputBase, error ? "border-danger" : "border-muted/60")}
               />
               {error && (
                 <p id={`${id}-error`} className="mt-1.5 text-xs text-danger">
@@ -117,7 +134,7 @@ export default function ContactForm({ copy, email }: ContactFormProps) {
           placeholder={copy.placeholders.message}
           aria-invalid={errorFor("message") ? true : undefined}
           aria-describedby={errorFor("message") ? "contact-message-error" : undefined}
-          className={cn(inputBase, "resize-y", errorFor("message") ? "border-danger/60" : "border-border")}
+          className={cn(inputBase, "resize-y", errorFor("message") ? "border-danger" : "border-muted/60")}
         />
         {errorFor("message") && (
           <p id="contact-message-error" className="mt-1.5 text-xs text-danger">

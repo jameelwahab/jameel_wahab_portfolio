@@ -7,6 +7,7 @@ interface BrowserFrameProps {
   placeholder: string;
   className?: string;
   sizes?: string;
+  /** Above-the-fold image: load eagerly with high fetch priority. */
   priority?: boolean;
 }
 
@@ -32,7 +33,8 @@ export default function BrowserFrame({
             alt={image.alt}
             fill
             sizes={sizes}
-            priority={priority}
+            loading={priority ? "eager" : undefined}
+            fetchPriority={priority ? "high" : undefined}
             className="object-cover object-top"
           />
         ) : (

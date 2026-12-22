@@ -332,4 +332,5 @@ export const projectLabels = {
   previous: "Previous project",
   next: "Next project",
   filterLabel: "Filter projects by category",
+  filterResults: "Showing {count} projects",
 };

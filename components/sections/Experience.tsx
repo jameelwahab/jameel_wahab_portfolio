@@ -1,6 +1,6 @@
 import { experience, experienceLabels } from "@/data/experience";
 import { getSection } from "@/lib/sections";
-import { formatDateRange } from "@/lib/format";
+import { formatMonth } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -32,9 +32,9 @@ export default function Experience() {
                 />
 
                 <p className="font-mono text-xs text-muted">
-                  <time dateTime={job.start}>
-                    {formatDateRange(job.start, job.end, experienceLabels.present)}
-                  </time>
+                  <time dateTime={job.start}>{formatMonth(job.start)}</time>
+                  {" — "}
+                  {job.end ? <time dateTime={job.end}>{formatMonth(job.end)}</time> : experienceLabels.present}
                   {job.location && <span> · {job.location}</span>}
                 </p>
 

@@ -36,6 +36,9 @@ export default function About() {
                 alt={site.photo.alt}
                 fill
                 sizes="(min-width: 768px) 224px, (min-width: 640px) 192px, 160px"
+                // Visible on first load on phones, where it is the largest element (LCP).
+                loading="eager"
+                fetchPriority="high"
                 className="scale-[1.08] object-cover"
               />
             ) : (

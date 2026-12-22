@@ -64,6 +64,25 @@ export const site: SiteConfig = {
     },
     { label: "Email", href: "mailto:wahabJameel64@gmail.com", icon: "email" },
   ],
-  // TODO: replace with the production domain once deployed on Vercel.
-  url: "https://TODO.vercel.app",
+  // Canonical site URL for SEO (sitemap, Open Graph, canonical links).
+  // Leave empty to auto-detect on Vercel; set it once you have a custom domain,
+  // e.g. "https://jameelwahab.dev".
+  url: "",
+  seo: {
+    description:
+      "Jameel Wahab is a React Native developer building cross-platform iOS and Android apps with TypeScript, Redux, Firebase, Socket.IO and Bluetooth (BLE) integrations.",
+    keywords: [
+      "Jameel Wahab",
+      "React Native Developer",
+      "Mobile App Developer",
+      "iOS",
+      "Android",
+      "TypeScript",
+      "Redux Toolkit",
+      "Firebase",
+      "Socket.IO",
+      "BLE",
+      "Pakistan",
+    ],
+  },
 };

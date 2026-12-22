@@ -24,7 +24,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <h3 className="text-lg font-semibold text-foreground">
           <Link
             href={`/projects/${project.slug}`}
-            className="after:absolute after:inset-0 after:rounded-lg"
+            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent"
           >
             {project.title}
           </Link>

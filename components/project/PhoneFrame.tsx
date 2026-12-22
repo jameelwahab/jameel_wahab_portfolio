@@ -10,6 +10,7 @@ interface PhoneFrameProps {
   className?: string;
   /** next/image `sizes` hint for the screen width. */
   sizes?: string;
+  /** Above-the-fold image: load eagerly with high fetch priority. */
   priority?: boolean;
 }
 
@@ -34,7 +35,8 @@ export default function PhoneFrame({
           width={image.width}
           height={image.height}
           sizes={sizes}
-          priority={priority}
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           className="h-auto w-full"
         />
       </div>
@@ -60,7 +62,8 @@ export default function PhoneFrame({
             alt={image.alt}
             fill
             sizes={sizes}
-            priority={priority}
+            loading={priority ? "eager" : undefined}
+            fetchPriority={priority ? "high" : undefined}
             className="object-cover object-top"
           />
         ) : (

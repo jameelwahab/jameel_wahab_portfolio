@@ -29,7 +29,7 @@ export default function FeaturedProjectCard({ project, reverse, priority }: Feat
         <h3 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
           <Link
             href={`/projects/${project.slug}`}
-            className="after:absolute after:inset-0 after:rounded-lg"
+            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent"
           >
             {project.title}
           </Link>

@@ -20,7 +20,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
       >
         {images.map((image) => (
           <li key={image.src} className="snap-start">
-            <PhoneFrame image={image} placeholder="" className="w-48 sm:w-56" sizes="224px" />
+            <PhoneFrame image={image} placeholder="" className="w-48 sm:w-56" sizes="(min-width: 640px) 224px, 192px" />
           </li>
         ))}
       </ul>

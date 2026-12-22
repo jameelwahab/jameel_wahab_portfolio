@@ -4,6 +4,7 @@ import Link from "next/link";
 import { projects, projectLabels } from "@/data/projects";
 import { site } from "@/data/site";
 import { getProjectBySlug } from "@/lib/projects";
+import { socialMetadata } from "@/lib/seo";
 import Container from "@/components/ui/Container";
 import Icon from "@/components/ui/Icon";
 import ProjectDetail from "@/components/project/ProjectDetail";
@@ -19,9 +20,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: site.notFound.title, robots: { index: false } };
+  const path = `/projects/${project.slug}`;
   return {
     title: project.title,
     description: project.summary,
+    alternates: { canonical: path },
+    // Image comes from the colocated opengraph-image.tsx.
+    ...socialMetadata({
+      title: `${project.title} · ${site.name}`,
+      description: project.summary,
+      path,
+      type: "article",
+    }),
   };
 }
 

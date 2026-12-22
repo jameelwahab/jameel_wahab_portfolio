@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { NavItem } from "@/lib/types";
 
 interface MobileNavProps {
@@ -12,12 +12,16 @@ interface MobileNavProps {
 export default function MobileNav({ items }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
     // Close if the viewport grows past md while open.
     const mq = window.matchMedia("(min-width: 768px)");
@@ -32,12 +36,20 @@ export default function MobileNav({ items }: MobileNavProps) {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div
+      className="md:hidden"
+      // The panel overlays the page, so close it once focus moves past it;
+      // otherwise focused links would be hidden underneath.
+      onBlur={(e) => {
+        if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label="Menu"
         onClick={() => setOpen((o) => !o)}
         className="-mr-2 inline-flex size-10 items-center justify-center rounded-md text-muted transition-colors hover:text-foreground"
       >

@@ -146,6 +146,14 @@ export interface SiteConfig {
   /** Path under /public or absolute URL. */
   resumeUrl: string;
   socials: SocialLink[];
-  /** Canonical base URL, used for metadata and OG images. */
+  /**
+   * Canonical base URL, used for metadata, sitemap and OG images.
+   * Empty string = auto-detect (Vercel production URL, else localhost).
+   */
   url: string;
+  seo: {
+    /** ~150–160 characters; used for search results and link previews. */
+    description: string;
+    keywords: string[];
+  };
 }
