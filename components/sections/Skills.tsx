@@ -27,7 +27,14 @@ export default function Skills() {
 
         <ul className="grid gap-4 sm:grid-cols-2">
           {groups.map((group, i) => (
-            <FadeIn key={group.id} as="li" delay={i * 0.08}>
+            <FadeIn
+              key={group.id}
+              as="li"
+              delay={i * 0.08}
+              // With an odd number of cards, the last one spans both columns
+              // so the grid doesn't end with a lone half-width card.
+              className={i === groups.length - 1 && groups.length % 2 === 1 ? "sm:col-span-2" : undefined}
+            >
               <Card className="h-full">
                 <h3 className="flex items-center gap-2.5 text-sm font-medium text-foreground">
                   <span className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-background text-accent">

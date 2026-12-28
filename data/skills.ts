@@ -16,7 +16,6 @@ export const skills: Skill[] = [
   { name: "React Native (Expo)", category: "mobile" },
   { name: "Push Notifications", category: "mobile" },
   { name: "Branch.io", category: "mobile" },
-  { name: "Socket.io", category: "mobile" },
 
 
 

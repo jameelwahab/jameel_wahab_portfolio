@@ -11,7 +11,7 @@ export default function Hero() {
 
         <h1
           id="hero-heading"
-          className="mt-3 text-4xl font-semibold tracking-tight text-foreground motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] sm:text-5xl"
+          className="hero-name mt-3 text-4xl font-semibold tracking-tight text-foreground motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] sm:text-5xl"
         >
           {site.name}
         </h1>

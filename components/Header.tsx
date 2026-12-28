@@ -9,7 +9,7 @@ export default function Header() {
       <Container className="flex h-16 items-center justify-between">
         <Link
           href="/"
-          className="font-mono text-sm font-medium text-foreground transition-colors hover:text-accent"
+          className="header-brand font-mono text-sm font-medium text-foreground transition-colors hover:text-accent"
         >
           {site.name}
         </Link>

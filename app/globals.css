@@ -59,3 +59,62 @@
     @apply rounded-sm outline-2 outline-offset-2 outline-accent;
   }
 }
+
+/*
+ * Header name hand-off (CSS only, no JS): on the home page the header name is
+ * hidden and slides in as the Hero name scrolls up under the header.
+ * - .hero-name (Hero <h1>) publishes a view timeline; the 4rem start inset is
+ *   the header height (h-16), so progress is measured from the header's edge.
+ * - .header-brand animates along it while the h1 exits (exit 0% → 100%).
+ * Pages without a Hero have no timeline, so the animation is inactive and the
+ * header name simply shows. Browsers without scroll-driven animations also
+ * just show it.
+ */
+@supports (animation-timeline: view()) {
+  html {
+    timeline-scope: --hero-name;
+  }
+
+  .hero-name {
+    view-timeline: --hero-name block;
+    view-timeline-inset: 4rem 0;
+  }
+
+  .header-brand {
+    animation: header-brand-in linear both;
+    animation-timeline: --hero-name;
+    animation-range: exit 0% exit 100%;
+  }
+
+  /* Never leave a keyboard-focused link invisible. */
+  .header-brand:focus-visible {
+    animation: none;
+  }
+
+  /* Reduced motion: fade only, no sliding. */
+  @media (prefers-reduced-motion: reduce) {
+    .header-brand {
+      animation-name: header-brand-fade;
+    }
+  }
+}
+
+@keyframes header-brand-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes header-brand-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
