@@ -37,9 +37,9 @@ export const projects: Project[] = [
   {
     slug: "techleap",
     title: "TechLeap",
-    tagline: "Real estate mobile app for Dubai clients",
+    tagline: "Construction and real estate operations in one app",
     summary:
-      "A React Native real estate app built for clients in Dubai. I added new features, maintained the app, and managed App Store and Play Store builds.",
+      "A React Native app for iOS and Android, on phones and tablets, that brings construction and real estate operations into one platform: collaboration, cost management, procurement, CRM and document management.",
     role: ROLE,
     platforms: ["cross-platform"],
     stack: ["React Native", "React Native CLI", "TypeScript", "JavaScript", "Firebase"],
@@ -62,8 +62,7 @@ export const projects: Project[] = [
       {
         heading: "Overview",
         body: [
-          "Real estate project for Dubai clients.",
-          // TODO: add 1–2 sentences on what users can do in the app and its key features.
+          "TechLeapMobile is a React Native app for iOS and Android, on phones and tablets, that brings construction and real estate operations into one platform. It covers construction collaboration (RFIs, submittals, inspections, NCRs), cost management (budgets, contracts, change orders, payment certificates), and procurement (requisitions, quotations, orders, invoices, supplier payments). It also includes a CRM for leads, bookings, sales and inventory, a supplier portal, document generation, and construction document management with CAD viewing and PDF annotation. Approval workflows, task and meeting management, role-based user permissions, push notifications and multi-language support tie the modules together.",
         ],
       },
       {
