@@ -145,7 +145,7 @@ export const projects: Project[] = [
     title: "Cabi Manager & Driver Apps",
     tagline: "Dual-app system with real-time driver tracking",
     summary:
-      "A dual-platform system with separate manager and driver apps, featuring real-time communication and live driver tracking over Socket.IO.",
+      "A taxi dispatch system with two apps: operators create jobs, assign drivers and follow trips live in Cabi Manager, while drivers accept jobs, run each trip and send their live location over Socket.IO in Cabi Driver.",
     role: ROLE,
     platforms: ["cross-platform"],
     stack: [
@@ -197,6 +197,42 @@ export const projects: Project[] = [
         heading: "Overview",
         body: [
           "Maintained and enhanced a dual-platform application system featuring separate manager and driver interfaces.",
+          "Cabi Manager is the dispatch app for taxi company operators: the office uses it to create jobs, assign drivers, follow trips and handle payments. Cabi Driver is the companion app (Android and iOS) for the drivers, who accept jobs, complete trips and track their earnings.",
+        ],
+      },
+      {
+        heading: "Cabi Manager: job dispatch and live tracking",
+        body: ["Everything in the manager app supports one flow, from creating a job to closing it."],
+        bullets: [
+          "Create a job: pickup and drop-off stops, passenger and luggage details, vehicle type, job fare, driver fare and payment method (cash, account or card)",
+          "Assign a driver: pick an internal or external driver, with a warning if an internal driver's vehicle type doesn't match the job",
+          "Driver accepts: the job shows as Waiting Approval until the driver accepts, then becomes Assigned",
+          "Track the trip: while the job is Live, the driver's position updates on a map in real time, and a timeline shows each step (heading to pickup, passenger picked up, dropped off)",
+          "Close the job: it ends as Completed, Cancelled or Passenger No Show, with driver notes and photos",
+        ],
+      },
+      {
+        heading: "Cabi Driver: live job management",
+        body: [
+          "The driver app guides the driver through each job from request to completion, while sending their live location to the server.",
+        ],
+        bullets: [
+          "New request: a push notification lets the driver accept or decline the job",
+          "Start the job: the driver swipes to start and the job becomes Live (location permission required)",
+          "At each stop: swipe through Heading toward → Reached → Picked / Dropped, across multiple pickups and drop-offs",
+          "Finish: the driver adds remarks (required) and photos (optional), and the job is marked Completed",
+        ],
+      },
+      {
+        heading: "Driver app features",
+        body: [],
+        bullets: [
+          "Live tracking: GPS location is sent over a socket connection during the trip, including when the app is in the background",
+          "Arrival check: if the company enables it, the driver can only swipe Reached within a set distance of the stop",
+          "Waiting timer and No Show: a countdown starts at pickup; when it ends, the driver can mark a No Show with a required note and optional photos",
+          "Navigation: directions open in Google Maps, Waze or the phone's own maps app",
+          "Passenger contact: call, text or WhatsApp the passenger",
+          "Passenger name banner: the passenger's name fills the screen in landscape, for example for airport pickups",
         ],
       },
       {
@@ -282,13 +318,37 @@ export const projects: Project[] = [
       phoneShot(`${ROYAL_AGRI_DIR}/screen-9.jpg`, "Royal Agri solar energy calculator with the advantages of solar power", ANDROID_FHD),
       phoneShot(`${ROYAL_AGRI_DIR}/screen-8.jpg`, "Royal Agri profile with farms, favourite products and an Urdu/English language switch", ANDROID_FHD),
     ],
-    links: [], // Not publicly available.
+    links: [
+      {
+        label: "Royal Agri on Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.royal.irrigation",
+        kind: "play-store",
+      },
+    ],
     sections: [
       {
         heading: "Overview",
         body: [
-          // TODO: add 1 sentence on what the app is for.
+          "Royal Agri is an app for farmers: they can buy farm supplies, get advice from agriculture experts, manage their farms and follow the weather, all in one place.",
           "Multilingual React Native application supporting Urdu and English using the i18next internationalization framework.",
+        ],
+      },
+      {
+        heading: "Main features",
+        body: [],
+        bullets: [
+          "Login and registration: phone number with OTP, language choice (Urdu or English) and farm selection",
+          "Home dashboard: featured products, farm shortcuts and detailed weather",
+          "Solar calculator: a 3-step solar system estimate for a house or for farm irrigation",
+          "Advisory chat: real-time chat with advisors by topic, including audio messages",
+          "Shop: categories, product details, cart, checkout, order history and favourites",
+          "My farms: add, edit and delete farms, and mark field boundaries on a map",
+          "Knowledge bank: crop information as articles, audio and video",
+          "Subsidies: apply for subsidies and view submitted applications",
+          "Complaints: register complaints and track them",
+          "Notifications: push alerts for products, chat, complaints and weather that open the relevant screen",
+          "Profile: view and edit personal details",
+          "Other: market rates, terms of use, privacy policy, share app and rate us",
         ],
       },
       {

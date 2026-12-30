@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import HashLink from "@/components/ui/HashLink";
 
 type Variant = "primary" | "secondary" | "ghost";
 
@@ -57,10 +58,11 @@ export default function Button(props: ButtonProps) {
       );
     }
 
+    const InternalLink = href.includes("#") ? HashLink : Link;
     return (
-      <Link href={href} className={classes} {...rest}>
+      <InternalLink href={href} className={classes} {...rest}>
         {children}
-      </Link>
+      </InternalLink>
     );
   }
 

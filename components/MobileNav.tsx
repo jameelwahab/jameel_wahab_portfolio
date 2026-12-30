@@ -1,8 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import HashLink from "@/components/ui/HashLink";
 import { useEffect, useId, useRef, useState } from "react";
+import { cn } from "@/lib/cn";
 import type { NavItem } from "@/lib/types";
+import { sectionIdFromHref, useActiveSection } from "@/lib/useActiveSection";
 
 interface MobileNavProps {
   items: NavItem[];
@@ -13,6 +15,7 @@ export default function MobileNav({ items }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const active = useActiveSection(items.map((item) => sectionIdFromHref(item.href)));
 
   useEffect(() => {
     if (!open) return;
@@ -77,17 +80,32 @@ export default function MobileNav({ items }: MobileNavProps) {
         className="absolute inset-x-0 top-16 border-b border-border bg-background"
       >
         <ul className="mx-auto flex max-w-4xl flex-col px-5 py-3 sm:px-8">
-          {items.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-md px-2 py-3 text-base text-muted transition-colors hover:text-foreground"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {items.map((item) => {
+            const isActive = active !== null && sectionIdFromHref(item.href) === active;
+            return (
+              <li key={item.href}>
+                <HashLink
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={cn(
+                    "block rounded-md px-2 py-3 text-base transition-colors hover:text-foreground",
+                    isActive ? "text-foreground" : "text-muted",
+                  )}
+                >
+                  {/* Underline sized to the label, matching the desktop nav. */}
+                  <span
+                    className={cn(
+                      "relative after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:rounded-full after:bg-accent motion-safe:after:transition-transform",
+                      isActive ? "after:scale-x-100" : "after:scale-x-0",
+                    )}
+                  >
+                    {item.label}
+                  </span>
+                </HashLink>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>
